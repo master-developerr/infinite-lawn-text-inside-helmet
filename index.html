@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Media Hues</title>
+<meta name="description" content="Media Hues, a creative agency working in every colour.">
+<meta name="theme-color" content="#27503a">
+<style>
+  :root { --cue: 1; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #27503a; overscroll-behavior: none; }
+  body { font-family: "Segoe UI Variable Display", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif; color: #eef2f8; touch-action: none; }
+  #stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .9s ease-out; }
+  #first { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; background: center / cover no-repeat url("data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACwAwCdASoUAAwAPu1iqU2ppaOiMAgBMB2JaACdL1AAzrGMjvPzAAD+ceiUe8Jeo9fI3f9RUUPNdiwhQ+teX4F6rwqqAP2pVaQALcRvoKDoTeSPtGgCBO4EP8iEOF/Cvb0xuCV3Au765KdUR5YwIAAA"); }
+  @media (max-aspect-ratio: 1.12) { #first { background-image: url("data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoMABQAPu1iqU2ppaOiMAgBMB2JaACdABlzw1/ShNuYZwAA/nELP9RvhOBbLs4yqVfmQZVDmwTHU1yXU/LK6MSmnWCW/HA9AFHaqN7loojZkPePKox8eWXzpYtN/6o/gh973vegRoK1nNMvAAA="); } }
+  #white { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  #mark { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+  /* a seventies sticker: cream paper, ink letters, three stripes peeping out below */
+  #cue { position: fixed; right: max(28px, env(safe-area-inset-right)); bottom: max(28px, calc(env(safe-area-inset-bottom) + 14px)); display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px 0 12px; border: 0; border-radius: 22px; background: #fbf0d9; color: #38202c; font: 1.0625rem/1 "Cooper Black", "Arial Rounded MT Bold", "Segoe UI Variable Display", system-ui, sans-serif; cursor: pointer; font-variant-numeric: tabular-nums; box-shadow: 0 4px 0 #f2b32a, 0 8px 0 #ee7b22, 0 12px 0 #d93a2b, 0 18px 22px #0005; transition: translate .18s ease-out; }
+  @media (hover: hover) { #cue:hover { translate: 0 -2px; } }
+  #cue:active { translate: 0 3px; }
+  @media (max-aspect-ratio: 1.12) { #cue { right: 50%; margin-right: -62px; bottom: max(22px, calc(env(safe-area-inset-bottom) + 14px)); } }
+  [data-intro="ready"] #stage, [data-intro="opening"] #stage, [data-intro="closing"] #stage, [data-intro="complete"] #stage { opacity: 1; }
+  [data-intro] #cue { opacity: var(--cue); }
+  html:not([data-intro]) .ring svg { animation-play-state: paused; }
+  #cue:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .ring { width: 28px; height: 28px; overflow: hidden; }
+  .ring svg { display: block; width: 100%; height: 100%; animation: drop 1.8s cubic-bezier(.5, 0, .2, 1) infinite; }
+  @keyframes drop { 0% { translate: 0 -24px; } 30%, 70% { translate: 0 0; } 100% { translate: 0 24px; } }
+  @media (prefers-reduced-motion: reduce) { .ring svg { animation: none; } #stage { transition: none; } }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/build/three.module.min.js" } }</script>
+<link rel="modulepreload" href="./vendor/three/build/three.module.min.js">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/common.js">
+<link rel="modulepreload" href="./js/clouds.js">
+<link rel="modulepreload" href="./js/lawn.js">
+<link rel="modulepreload" href="./js/title.js">
+<link rel="modulepreload" href="./js/pool.js">
+<link rel="modulepreload" href="./js/post.js">
+<link rel="modulepreload" href="./js/suit.js">
+<link rel="modulepreload" href="./js/files.js">
+<link rel="preload" as="fetch" crossorigin href="./models/walker-99fd178b.bin">
+<link rel="preload" as="image" crossorigin href="./textures/title-8dd024bb.webp">
+<link rel="preload" as="image" crossorigin href="./textures/noise.webp">
+</head>
+<body>
+<picture>
+  <source media="(max-aspect-ratio: 0.52)" srcset="./textures/first-4-775906.webp">
+  <source media="(max-aspect-ratio: 1.12)" srcset="./textures/first-3-ec5eda.webp">
+  <img id="first" src="./textures/first-1-35aebc.webp" alt="" fetchpriority="high">
+</picture>
+<canvas id="stage" role="img" aria-label="An astronaut lying in the grass; inside the helmet, big groovy letters spell Media Hues in front of drifting clouds"></canvas>
+<h1 id="mark">Media Hues</h1>
+<button id="cue" type="button"><span class="ring"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9v25m-11-11 11 11 11-11"/></svg></span><span id="count">Loading</span></button>
+<div id="white"></div>
+<script>
+  // nothing came through, even after several tries: the still picture stays and the button loads the page again
+  for (const e of ['error', 'unhandledrejection']) addEventListener(e, () => { if (document.documentElement.dataset.intro) return; document.getElementById('count').textContent = 'Reload'; document.getElementById('cue').onclick = () => location.reload(); });
+</script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
